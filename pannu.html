@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Do You Love me 🥰</title>
+    
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            background-color: #beb6b6;
+            font-family: 'Arial', sans-serif;
+            flex-direction: column;
+        }
+
+        .question-container {
+            position: relative; /* Crucial for absolute positioning of buttons */
+            width: 350px;
+            height: 250px;
+            text-align: center;
+            padding: 30px;
+            background: rgb(185, 142, 142);
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-around;
+            align-items: center;
+        }
+        
+        #result-content {
+            display: none; /* Hidden by default */
+            text-align: center;
+        }
+
+        #result-content img {
+            width: 150px;
+            height: auto;
+            margin-bottom: 20px;
+        }
+
+        #question-text {
+            font-size: 2.5em;
+            color: #92c4de;
+            font-weight: bold;
+        }
+
+        button {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 1.1em;
+            font-weight: bold;
+            transition: all 0.2s;
+            box-shadow: 0 4px 6px rgba(165, 46, 46, 0.1);
+        }
+
+        #yes-btn {
+            background-color: #4CAF50; /* Green */
+            color: rgb(235, 229, 231);
+            position: absolute; /* Keep Yes button fixed */
+            top: 200px;
+            left: 50px;
+        }
+
+        #no-btn {
+            position: absolute; /* Allows the button to be moved by JS */
+            background-color: #f44336; /* Red */
+            color: rgb(221, 214, 214);
+            top: 200px; 
+            left: 300px; 
+            /* Disable transition to make the move immediate */
+            transition: none; 
+        }
+    </style>
+</head>
+<body>
+
+    <div class="question-container" id="question-box">
+        <img src="data:image/jpeg;base64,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" height="180px";  margin-button:20px>
+        
+        <p id="question-text">Do you love me?</p>
+
+        <div id="button-area">
+            <button id="yes-btn">Yes</button>
+            <button id="no-btn">No</button>
+        </div>
+        
+        <div id="result-content">
+            <img id="result-gif" src="data:image/jpeg;base64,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" height="700px">
+            <p id="result-text" style="font-size: 2.5em; color: #E91E63;">I knew it kittu 🥰</p>
+        </div>
+    </div>
+
+    <script>
+        // Get elements
+        const yesBtn = document.getElementById('yes-btn');
+        const noBtn = document.getElementById('no-btn');
+        const questionBox = document.getElementById('question-box');
+        const buttonArea = document.getElementById('button-area');
+        const resultContent = document.getElementById('result-content');
+        const questionText = document.getElementById('question-text');
+
+        // Logic for the 'No' button to move randomly
+        noBtn.addEventListener('mouseover', () => {
+            // Get the dimensions of the container (subtract padding to keep button inside)
+            const containerWidth = questionBox.offsetWidth;
+            const containerHeight = questionBox.offsetHeight;
+
+            // Get the dimensions of the 'No' button
+            const noBtnWidth = noBtn.offsetWidth;
+            const noBtnHeight = noBtn.offsetHeight;
+
+            // Calculate random position, ensuring the button stays within bounds
+            // We set limits to avoid overlap with the main question or the top/bottom edges
+            const minX = 10; 
+            const minY = 100; // Start movement below the initial question text
+
+            // The random position must be within the available space
+            const newX = Math.floor(Math.random() * (containerWidth - noBtnWidth - minX)) + minX;
+            const newY = Math.floor(Math.random() * (containerHeight - noBtnHeight - minY)) + minY;
+            
+            // Apply new position
+            noBtn.style.left = `${newX}px`;
+            noBtn.style.top = `${newY}px`;
+        });
+
+        // Logic for the 'Yes' button click
+        yesBtn.addEventListener('click', () => {
+            // Hide the question text and the buttons
+            questionText.style.display = 'none';
+            buttonArea.style.display = 'none';
+            
+            // Hide the initial image and show the result content
+            questionBox.querySelector('img').style.display = 'none';
+            resultContent.style.display = 'block';
+            
+            // Adjust container height to fit new content
+            questionBox.style.height = '300px'; 
+            questionBox.style.justifyContent = 'center';
+            questionBox.style.alignItems = 'center';
+        });
+    </script>
+</body>
+</html>
